@@ -1,0 +1,45 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# ---- Data & trained artifacts (large / generated) ----
+caneguard-ai/backend/data/raw/
+caneguard-ai/backend/data/processed/
+caneguard-ai/backend/uploads/
+caneguard-ai/backend/static/heatmaps/
+caneguard-ai/backend/static/reports/
+caneguard-ai/backend/models/*.pt
+caneguard-ai/backend/models/*.pth
+caneguard-ai/backend/models/reports/
+!caneguard-ai/backend/models/.gitkeep
+
+# ---- Node / frontend ----
+node_modules/
+dist/
+.vite/
+coverage/
+*.local
+
+# ---- Secrets & env ----
+.env
+.env.*
+!.env.example
+kaggle.json
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.log

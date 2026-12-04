@@ -1,0 +1,452 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detect Leaf Disease — CaneGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-green': '#1B5E20',
+        'brand-lime': '#7CB342',
+        'brand-amber': '#F9A825',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'warning': '#F9A825',
+        'on-warning': '#181C1A',
+        'danger': '#C62828',
+        'on-danger': '#FFFFFF',
+        'light-primary': '#1B5E20',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE5D6',
+        'light-on-primary-container': '#003909',
+        'light-secondary': '#3C6A00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#EBF4E4',
+        'light-on-secondary-container': '#1D3700',
+        'light-tertiary': '#835400',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEDD',
+        'light-on-tertiary-container': '#462B00',
+        'light-error': '#C62828',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAF5',
+        'light-on-background': '#181C1A',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E6E9E4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7FAF5',
+        'light-surface-container': '#F1F4EF',
+        'light-surface-container-high': '#ECEFEA',
+        'light-surface-container-highest': '#E0E3DF',
+        'light-on-surface': '#181C1A',
+        'light-surface-variant': '#DCE5D6',
+        'light-on-surface-variant': '#41493E',
+        'light-outline': '#717A6D',
+        'light-outline-variant': '#C0C9BB',
+        'dark-primary': '#91D78A',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#1B5E20',
+        'dark-on-primary-container': '#C8FFBF',
+        'dark-secondary': '#9DD761',
+        'dark-on-secondary': '#1D3700',
+        'dark-secondary-container': '#2C5000',
+        'dark-on-secondary-container': '#D1FFA0',
+        'dark-tertiary': '#FFB957',
+        'dark-on-tertiary': '#462B00',
+        'dark-tertiary-container': '#643F00',
+        'dark-on-tertiary-container': '#FFEEDD',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101412',
+        'dark-on-background': '#E0E3DF',
+        'dark-surface': '#181C1A',
+        'dark-surface-dim': '#101412',
+        'dark-surface-bright': '#272B28',
+        'dark-surface-container-lowest': '#0B0F0D',
+        'dark-surface-container-low': '#181C1A',
+        'dark-surface-container': '#1C211E',
+        'dark-surface-container-high': '#272B28',
+        'dark-surface-container-highest': '#323633',
+        'dark-on-surface': '#E0E3DF',
+        'dark-surface-variant': '#2A3328',
+        'dark-on-surface-variant': '#C0C9BB',
+        'dark-outline': '#8A9386',
+        'dark-outline-variant': '#41493E',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @keyframes scanOverlay {
+      0% { transform: translateY(0%); }
+      50% { transform: translateY(320px); }
+      100% { transform: translateY(0%); }
+    }
+    .animate-scan-overlay { animation: scanOverlay 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Global Navbar -->
+    <header class="sticky top-0 z-40 w-full backdrop-blur-md bg-light-surface/85 dark:bg-dark-surface/85 border-b border-light-outline-variant/50 dark:border-dark-outline-variant/50">
+      <div class="max-w-[1440px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-md">
+          <span class="w-9 h-9 rounded-md bg-gradient-to-br from-brand-green to-brand-lime text-light-on-primary flex items-center justify-center shadow-sm">
+            <i data-lucide="leaf" class="w-5 h-5" aria-hidden="true"></i>
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface tracking-tight">CaneGuard AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <a href="../home/Home.html" class="relative py-5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Home</span>
+          </a>
+          <a href="../detect/Detect.html" aria-current="page" class="relative py-5 font-label text-label-md text-light-primary dark:text-dark-primary">
+            <span data-design-text-token="label-md">Detect</span>
+            <span class="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-brand-green to-brand-lime rounded-full"></span>
+          </a>
+          <a href="../diseases/DiseasesLibrary.html" class="relative py-5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Diseases</span>
+          </a>
+          <a href="../history/History.html" class="relative py-5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">History</span>
+          </a>
+          <a href="../analytics/Analytics.html" class="relative py-5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Analytics</span>
+          </a>
+          <a href="../about/AboutHelp.html" class="relative py-5 font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-md">About</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="openCmdPalette()" class="inline-flex items-center gap-gutter-sm px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <i data-lucide="search" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-sm" class="font-mono text-mono-sm">Ctrl+K</span>
+          </button>
+          <select aria-label="Select language" onchange="showToast(&#39;Language updated&#39;, &#39;info&#39;)" class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 text-light-on-surface dark:text-dark-on-surface font-label text-label-md py-1.5 pl-3 pr-8">
+            <option>English</option><option>हिंदी</option><option>मराठी</option><option>தமிழ்</option><option>ಕನ್ನಡ</option><option>తెలుగు</option>
+          </select>
+          <button onclick="toggleDarkMode()" type="button" aria-label="Toggle dark mode" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:inline"></i>
+          </button>
+          <a href="../profile-admin/ProfileAdmin.html" class="inline-flex items-center gap-gutter-sm pl-2 pr-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDIQ6jKnssoRhnwa8ZlhuQE3rS1n_ROGSne9XIUtMK-D32NnmiEfUIEGBX1wm9REIZvVIl4CzWzG5oUiZQ_S8yxkouY5xA6rVxfycb8_iSklWTWNklqhPn4pb7SY361LZPoRIJked6ixhgIzh7LfTiBSf7r3jrUgiPRnv6-TdwxwQHsv91kouwkExHdJq3kaJRJrQzI4uK19ljCkEh7a7EWQQK1JN9xZyHP0OwYubGx6C0oS-pYDCeE8He_Rw" alt="Profile" class="w-6 h-6 rounded-full object-cover">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Sign In</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Layout -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- Page Header + Batch Mode & State Switcher -->
+      <div class="flex items-center justify-between gap-gutter-lg">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">Scan Sugarcane Leaf</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Upload a leaf photo, verify image quality, and run AI pathology detection.</p>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- Demo State Switcher -->
+          <div class="inline-flex p-1 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 gap-1">
+            <button type="button" onclick="setDetectState(&#39;preview&#39;)" class="px-3 py-1.5 rounded-sm bg-light-surface dark:bg-dark-surface text-light-primary dark:text-dark-primary font-label text-label-md shadow-sm">Preview</button>
+            <button type="button" onclick="setDetectState(&#39;loading&#39;)" class="px-3 py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface font-label text-label-md">Scanning</button>
+            <button type="button" onclick="setDetectState(&#39;error&#39;)" class="px-3 py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface font-label text-label-md">Error State</button>
+            <button type="button" onclick="setDetectState(&#39;batch&#39;)" class="px-3 py-1.5 rounded-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface font-label text-label-md">Batch (10)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error Banner (Hidden unless error state selected) -->
+      <div id="detect-error-banner" class="hidden rounded-lg bg-light-error-container dark:bg-dark-error-container border border-danger/40 p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <i data-lucide="alert-octagon" class="w-6 h-6 text-danger dark:text-dark-error" aria-hidden="true"></i>
+          <div>
+            <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-error-container dark:text-dark-on-error-container">Not a sugarcane leaf detected (Confidence &lt; 15%)</p>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-error-container/90 dark:text-dark-on-error-container/90">File must be a clear sugarcane leaf image (&lt; 10 MB, JPG/PNG/WebP). Please upload a closer leaf photo.</p>
+          </div>
+        </div>
+        <button type="button" onclick="setDetectState(&#39;preview&#39;)" class="px-4 py-2 rounded-md bg-danger text-on-danger font-label text-label-md">Retry Upload</button>
+      </div>
+
+      <div class="grid grid-cols-12 gap-gutter-xl items-start">
+        <!-- Left: Dropzone & Image Editor -->
+        <div class="col-span-7 flex flex-col gap-gutter-lg">
+          <!-- Drag & Drop Zone -->
+          <div id="dropzone-box" class="rounded-lg border-2 border-dashed border-light-primary/50 dark:border-dark-primary/50 bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md shadow-sm transition-colors duration-state-change">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-gutter-sm">
+                <i data-lucide="upload" class="w-5 h-5 text-light-primary dark:text-dark-primary" aria-hidden="true"></i>
+                <span data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Leaf Image Workspace</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <button type="button" onclick="showToast(&#39;Opened file picker&#39;, &#39;info&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container-high">
+                  <i data-lucide="image" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Upload from gallery</span>
+                </button>
+                <button type="button" onclick="showToast(&#39;Webcam capture ready&#39;, &#39;info&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant/60 dark:border-dark-outline-variant/60 font-label text-label-md hover:bg-light-surface-container-high">
+                  <i data-lucide="camera" class="w-4 h-4" aria-hidden="true"></i>
+                  <span>Use webcam</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Image Preview + Scanning Overlay -->
+            <div class="relative rounded-md overflow-hidden bg-light-surface-container dark:bg-dark-surface-container h-[360px] border border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <img id="preview-leaf-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBmlfOz3drk5G3t360cQ-C2JHkaS9kxNrkh1o2zimKbeNcJ9wOxcw2_ULMmq64AXwXh6Xaap7uK0pTNZgXSBGJLtAocTCn87cAw0LXHkZDia0t0-s6nCgrs3wQw8my83wOYb-4xjmKwwl4vmw73izEtcHIll-s_XXqe6KqBVW2qSpPTPtN-3H5TpbL6kX4iM7J0x2h53FJWEfxQixV2id_4uBJETRHSpywp8oKNQl4nJXn0OzmlKQ" alt="Selected sugarcane leaf preview" class="w-full h-full object-cover transition-transform duration-state-change">
+
+              <!-- Scanning Progress Overlay -->
+              <div id="scanning-overlay" class="hidden absolute inset-0 bg-light-on-background/55 backdrop-blur-sm flex flex-col justify-between p-gutter-lg text-light-on-primary">
+                <div class="animate-scan-overlay absolute left-0 right-0 top-0 h-1.5 bg-gradient-to-r from-transparent via-brand-lime to-transparent"></div>
+                <div class="relative z-10 flex items-center justify-between">
+                  <span class="px-3 py-1 rounded-full bg-brand-green text-light-on-primary font-label text-label-md">Analyzing with CaneGuard CNN...</span>
+                  <span class="font-mono text-mono-sm tabular-nums">68%</span>
+                </div>
+                <div class="relative z-10 rounded-md bg-light-surface/95 dark:bg-dark-surface/95 text-light-on-surface dark:text-dark-on-surface p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="w-full h-2 rounded-full bg-light-surface-container-highest dark:bg-dark-surface-container-highest overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-brand-green to-brand-lime rounded-full" style="width: 68%;"></div>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2 font-label text-label-sm">
+                    <span class="text-success flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Uploading</span>
+                    <span class="text-success flex items-center gap-1"><i data-lucide="check" class="w-3.5 h-3.5"></i> Preprocessing</span>
+                    <span class="text-light-primary font-semibold flex items-center gap-1"><i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> Running model</span>
+                    <span class="text-light-outline">Generating report</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Built-in Image Tools & Replace/Remove -->
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="adjustPreview(&#39;crop&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md hover:bg-light-surface-container-high"><i data-lucide="crop" class="w-4 h-4"></i> Crop</button>
+                <button type="button" onclick="adjustPreview(&#39;rotate&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md hover:bg-light-surface-container-high"><i data-lucide="rotate-cw" class="w-4 h-4"></i> Rotate</button>
+                <button type="button" onclick="adjustPreview(&#39;zoom&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md hover:bg-light-surface-container-high"><i data-lucide="zoom-in" class="w-4 h-4"></i> Zoom</button>
+                <button type="button" onclick="adjustPreview(&#39;bright&#39;)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md hover:bg-light-surface-container-high"><i data-lucide="sun" class="w-4 h-4"></i> Brightness</button>
+              </div>
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" onclick="showToast(&#39;Image replaced&#39;, &#39;info&#39;)" class="px-3 py-1.5 rounded-md border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">Replace</button>
+                <button type="button" onclick="showToast(&#39;Image removed&#39;, &#39;info&#39;)" class="px-3 py-1.5 rounded-md text-danger hover:bg-light-error-container/40 font-label text-label-md">Remove</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image Quality Checker -->
+          <div class="rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-md flex items-center justify-between">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Live Image Quality Check</span>
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-success dark:text-dark-primary font-label text-label-sm">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i> Good lighting
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-success dark:text-dark-primary font-label text-label-sm">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i> Leaf in focus
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-success dark:text-dark-primary font-label text-label-sm">
+                <i data-lucide="check-circle-2" class="w-4 h-4" aria-hidden="true"></i> Leaf detected
+              </span>
+            </div>
+          </div>
+
+          <!-- Batch Mode Progress List (Shown when Batch toggled) -->
+          <div id="batch-panel" class="hidden rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg">Batch Queue (4 / 10 leaves)</h2>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Max 10 files</span>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-body text-body-md">plot_A_leaf_01.jpg</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-danger text-on-danger font-label text-label-sm">Red Rot · 94%</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-body text-body-md">plot_A_leaf_02.jpg</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-sm">Healthy · 98%</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-md bg-light-surface-container-low dark:bg-dark-surface-container">
+                <span class="font-body text-body-md">plot_B_leaf_03.jpg</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-warning text-on-warning font-label text-label-sm">Processing...</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Live Summary & Optional Agronomic Metadata -->
+        <aside class="col-span-5 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-outline-variant/60 dark:border-dark-outline-variant/60 p-gutter-xl shadow-md flex flex-col gap-gutter-lg">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Field Context (Optional)</h2>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Improves advice</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div>
+              <label for="variety-select" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1.5">Sugarcane Variety</label>
+              <select id="variety-select" onchange="updateSummary()" class="w-full rounded-md border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background font-body text-body-md">
+                <option value="Co 86032">Co 86032 (Nira)</option>
+                <option value="Co 0238">Co 0238 (Karan 4)</option>
+                <option value="CoM 0265">CoM 0265 (Phule 265)</option>
+                <option value="CoLk 94184">CoLk 94184 (Birendra)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="region-select" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1.5">State / Region</label>
+              <select id="region-select" onchange="updateSummary()" class="w-full rounded-md border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background font-body text-body-md">
+                <option value="Maharashtra (Kolhapur)">Maharashtra (Kolhapur)</option>
+                <option value="Uttar Pradesh (Meerut)">Uttar Pradesh (Meerut)</option>
+                <option value="Karnataka (Belagavi)">Karnataka (Belagavi)</option>
+                <option value="Tamil Nadu (Erode)">Tamil Nadu (Erode)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="stage-select" data-design-text-token="label-md" class="block font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-1.5">Growth Stage</label>
+              <select id="stage-select" onchange="updateSummary()" class="w-full rounded-md border-light-outline-variant dark:border-dark-outline-variant bg-light-background dark:bg-dark-background font-body text-body-md">
+                <option value="Grand Growth (120–240 days)">Grand Growth (120–240 days)</option>
+                <option value="Tillering (45–120 days)">Tillering (45–120 days)</option>
+                <option value="Germination (0–45 days)">Germination (0–45 days)</option>
+                <option value="Maturity (240+ days)">Maturity (240+ days)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Live Summary Card -->
+          <div class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md border border-light-outline-variant/50 dark:border-dark-outline-variant/50 flex flex-col gap-gutter-sm">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Live Scan Summary</p>
+            <div class="grid grid-cols-2 gap-y-2 font-body text-body-md">
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Variety:</span>
+              <span id="sum-variety" class="font-medium">Co 86032</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Region:</span>
+              <span id="sum-region" class="font-medium">Maharashtra (Kolhapur)</span>
+              <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">Stage:</span>
+              <span id="sum-stage" class="font-medium">Grand Growth (120–240 days)</span>
+            </div>
+          </div>
+
+          <a href="../result/Result.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-4 rounded-md bg-gradient-to-r from-brand-green to-light-secondary text-light-on-primary shadow-lg hover:-translate-y-0.5 hover:shadow-xl active:scale-[0.98] transition-transform duration-state-change">
+            <i data-lucide="sparkles" class="w-5 h-5" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze Leaf</span>
+          </a>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant/50 dark:border-dark-outline-variant/50 bg-light-surface dark:bg-dark-surface py-gutter-xl">
+      <div class="max-w-[1440px] mx-auto px-page-margin flex items-center justify-between gap-gutter-lg">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg">CaneGuard AI</span>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Not a substitute for expert agronomist advice.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-container" class="fixed top-20 right-6 z-50 flex flex-col gap-gutter-sm"></div>
+
+  <script>
+    let rot = 0, zoom = 1;
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      try { if (localStorage.getItem('cg-theme') === 'dark') document.documentElement.classList.add('dark'); } catch(e) {}
+    });
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('cg-theme', isDark ? 'dark' : 'light'); } catch(e) {}
+    }
+    function updateSummary() {
+      document.getElementById('sum-variety').textContent = document.getElementById('variety-select').value;
+      document.getElementById('sum-region').textContent = document.getElementById('region-select').value;
+      document.getElementById('sum-stage').textContent = document.getElementById('stage-select').value;
+    }
+    function setDetectState(state) {
+      document.getElementById('scanning-overlay').classList.toggle('hidden', state !== 'loading');
+      document.getElementById('detect-error-banner').classList.toggle('hidden', state !== 'error');
+      document.getElementById('batch-panel').classList.toggle('hidden', state !== 'batch');
+    }
+    function adjustPreview(action) {
+      const img = document.getElementById('preview-leaf-img');
+      if (action === 'rotate') { rot = (rot + 90) % 360; img.style.transform = `rotate(${rot}deg) scale(${zoom})`; }
+      if (action === 'zoom') { zoom = zoom === 1 ? 1.25 : 1; img.style.transform = `rotate(${rot}deg) scale(${zoom})`; }
+      showToast('Applied ' + action + ' adjustment', 'info');
+    }
+    function showToast(msg) {
+      const c = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-md shadow-lg border font-label text-label-md bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface border-light-outline-variant dark:border-dark-outline-variant';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3000);
+    }
+  </script>
+
+
+</body></html>
