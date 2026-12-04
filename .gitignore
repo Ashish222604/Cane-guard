@@ -7,10 +7,13 @@ __pycache__/
 .ruff_cache/
 *.so
 
-# Virtual environments
+# Virtual environments and project-local interpreters
 .venv/
 venv/
 env/
+.python/
+.python*/
+tools/uv/
 
 # ---- Data & trained artifacts (large / generated) ----
 caneguard-ai/backend/data/raw/
@@ -18,6 +21,10 @@ caneguard-ai/backend/data/processed/
 caneguard-ai/backend/uploads/
 caneguard-ai/backend/static/heatmaps/
 caneguard-ai/backend/static/reports/
+caneguard-ai/backend/static/diseases/
+caneguard-ai/backend/caneguard.db
+caneguard-ai/backend/caneguard.db-journal
+caneguard-ai/backend/.secret_key
 caneguard-ai/backend/models/*.pt
 caneguard-ai/backend/models/*.pth
 caneguard-ai/backend/models/reports/
