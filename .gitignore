@@ -18,6 +18,8 @@ tools/uv/
 # ---- Data & trained artifacts (large / generated) ----
 caneguard-ai/backend/data/raw/
 caneguard-ai/backend/data/processed/
+caneguard-ai/backend/data/downloads/
+caneguard-ai/backend/wheels/
 caneguard-ai/backend/uploads/
 caneguard-ai/backend/static/heatmaps/
 caneguard-ai/backend/static/reports/

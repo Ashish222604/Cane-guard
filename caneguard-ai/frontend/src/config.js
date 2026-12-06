@@ -15,13 +15,12 @@ export const MAX_BATCH_FILES = 10;
 export const ACCEPTED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 export const ACCEPTED_EXTENSIONS = '.jpg,.jpeg,.png,.webp';
 
+// Only languages with real translated strings are listed. Untranslated keys
+// fall back to English inside translate(), so offering empty languages here
+// would be misleading.
 export const LANGUAGE_OPTIONS = [
   { code: 'en', label: 'English', native: 'English' },
   { code: 'hi', label: 'Hindi', native: 'हिंदी' },
-  { code: 'mr', label: 'Marathi', native: 'मराठी' },
-  { code: 'ta', label: 'Tamil', native: 'தமிழ்' },
-  { code: 'kn', label: 'Kannada', native: 'ಕನ್ನಡ' },
-  { code: 'te', label: 'Telugu', native: 'తెలుగు' },
 ];
 
 export const INDIAN_STATES = [

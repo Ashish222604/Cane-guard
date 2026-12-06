@@ -633,7 +633,7 @@ export function History() {
                 <p className="font-mono text-mono-sm tabular-nums">
                   {item.confidence.toFixed(1)}% confidence · {item.severity} severity
                 </p>
-                {item.area_ratio != null && (
+                {item.status === 'diseased' && item.area_ratio != null && (
                   <p className="font-mono text-mono-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant">
                     {Number(item.area_ratio).toFixed(0)}% leaf area affected
                   </p>

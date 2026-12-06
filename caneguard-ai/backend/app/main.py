@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 import shutil
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import torch
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -42,11 +44,35 @@ def _seed_disease_images() -> None:
             shutil.copy2(src, dest)
 
 
+def _benchmark_inference(runtime) -> float | None:
+    """Measure one real forward pass so the UI can show a measured latency.
+
+    This is a model forward pass on a synthetic 224x224 tensor, not a full
+    upload pipeline. It is only reported when a trained checkpoint is loaded.
+    """
+    if runtime is None or runtime.checkpoint_path is None:
+        return None
+    try:
+        tensor = torch.randn(1, 3, runtime.image_size, runtime.image_size).to(runtime.device)
+        if runtime.device.type == "cuda":
+            torch.cuda.synchronize()
+        warmup = time.perf_counter()
+        with torch.no_grad():
+            runtime.model(tensor)
+        if runtime.device.type == "cuda":
+            torch.cuda.synchronize()
+        elapsed = time.perf_counter() - warmup
+        return round(elapsed * 1000, 2)
+    except Exception:
+        return None
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     init_db()
     _seed_disease_images()
     app.state.model_runtime = load_runtime_model()
+    app.state.inference_ms = _benchmark_inference(app.state.model_runtime)
     yield
 
 

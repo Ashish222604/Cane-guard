@@ -32,9 +32,9 @@ class LoadedModel:
     metadata: dict[str, Any]
 
 
-def build_model(num_classes: int) -> torch.nn.Module:
+def build_model(num_classes: int, pretrained: bool = True) -> torch.nn.Module:
     try:
-        weights = models.EfficientNet_B0_Weights.DEFAULT
+        weights = models.EfficientNet_B0_Weights.DEFAULT if pretrained else None
         model = models.efficientnet_b0(weights=weights)
     except Exception:
         model = models.efficientnet_b0(weights=None)
@@ -54,17 +54,25 @@ def _load_metadata() -> dict[str, Any]:
 
 def load_runtime_model() -> LoadedModel:
     metadata = _load_metadata()
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    checkpoint = CHECKPOINT_PATH if CHECKPOINT_PATH.exists() else None
+    payload: dict[str, Any] | None = None
+    if checkpoint:
+        payload = torch.load(checkpoint, map_location=device)
+        if not metadata.get("class_names") and payload.get("class_names"):
+            metadata["class_names"] = payload["class_names"]
+        if not metadata.get("image_size") and payload.get("image_size"):
+            metadata["image_size"] = payload["image_size"]
+
     class_names = metadata.get("class_names") or DEFAULT_CLASSES
     image_size = int(metadata.get("image_size") or IMAGE_SIZE)
     architecture = metadata.get("architecture") or "EfficientNet-B0"
     version = metadata.get("version") or MODEL_VERSION
 
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = build_model(len(class_names))
+    # Skip the ImageNet download when a trained checkpoint is available.
+    model = build_model(len(class_names), pretrained=payload is None)
 
-    checkpoint = CHECKPOINT_PATH if CHECKPOINT_PATH.exists() else None
-    if checkpoint:
-        payload = torch.load(checkpoint, map_location=device)
+    if payload is not None:
         state = payload.get("state_dict", payload)
         model.load_state_dict(state, strict=False)
         metadata.setdefault("checkpoint", checkpoint.name)
@@ -84,9 +92,15 @@ def load_runtime_model() -> LoadedModel:
 
 
 def preprocess_image(image: Image.Image, image_size: int) -> torch.Tensor:
+    """Match the training/eval transform so inference sees the same geometry.
+
+    Training used ``Resize`` on the short side then ``CenterCrop``; resizing
+    straight to a square would distort the leaf and hurt accuracy.
+    """
     transform = transforms.Compose(
         [
-            transforms.Resize((image_size, image_size)),
+            transforms.Resize(int(image_size * 1.15)),
+            transforms.CenterCrop(image_size),
             transforms.ToTensor(),
             transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
         ]
@@ -131,11 +145,13 @@ class GradCAM:
         for handle in self.handles:
             handle.remove()
 
-    def __call__(self, input_tensor: torch.Tensor, class_index: int) -> tuple[np.ndarray, list[float]]:
+    def __call__(self, input_tensor: torch.Tensor, class_index: int | None = None) -> tuple[np.ndarray, list[float]]:
         self.model.zero_grad(set_to_none=True)
         input_tensor = input_tensor.requires_grad_(True)
         scores = self.model(input_tensor)
         probabilities = torch.softmax(scores, dim=1)[0]
+        if class_index is None:
+            class_index = int(probabilities.argmax().item())
         score = scores[:, class_index]
         score.backward(retain_graph=False)
 
@@ -161,18 +177,25 @@ def make_heatmap_overlay(
     heat_color = cv2.cvtColor(heat_color, cv2.COLOR_BGR2RGB)
     overlay = np.clip((1 - alpha) * rgb + alpha * heat_color, 0, 255).astype(np.uint8)
 
-    # Estimate affected area as the proportion of strong activations.
-    threshold = float(np.quantile(heat, 0.75))
-    active = heat >= max(0.35, threshold)
+    # Estimate strongly activated area as the fraction of the CAM above half of
+    # its peak. A per-image quantile would always cap the area at 25% and make
+    # the severity meter meaningless, so use a fixed, interpretable threshold.
+    active = heat >= 0.5
     area_ratio = float(active.mean() * 100.0)
     return Image.fromarray(overlay), area_ratio
 
 
 def severity_from(area_ratio: float, confidence_pct: float, status: str) -> str:
+    """Map Grad-CAM affected area to a UI severity band.
+
+    This is an extent heuristic, not a clinical severity score: thresholds were
+    calibrated on the held-out split (diseased 25th/50th/75th percentile area
+    was about 14/18/25% at the 0.5 CAM threshold).
+    """
     if status != "diseased":
         return "None"
-    if area_ratio >= 35 or (confidence_pct >= 90 and area_ratio >= 20):
+    if area_ratio >= 30:
         return "High"
-    if area_ratio >= 12 or confidence_pct >= 75:
+    if area_ratio >= 15:
         return "Medium"
     return "Low"

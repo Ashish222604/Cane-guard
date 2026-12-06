@@ -310,6 +310,12 @@ export function About() {
             close-ups: CC0 1.0. Sources include Wikimedia Commons and Flickr via Openverse.
           </p>
           <p>
+            The classifier was trained on the public Hugging Face dataset
+            YaswanthReddy23/Sugarcane_leaf (Healthy, Mosaic, RedRot, Rust, Yellow). Its dataset card
+            does not state a license, so it is used for local research and demonstration only.
+            Reference photography is not used as training data.
+          </p>
+          <p>
             Live diagnoses, heatmaps, and severity values are always produced by the local model from
             the leaf you upload.
           </p>

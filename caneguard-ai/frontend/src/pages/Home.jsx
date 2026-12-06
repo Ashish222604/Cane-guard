@@ -90,8 +90,12 @@ export function Home() {
       {
         icon: 'zap',
         value: null,
-        staticValue: Number.isFinite(latency) ? `${(latency / 1000).toFixed(1)}s` : 'Fast',
-        label: 'Inference Time',
+        staticValue: Number.isFinite(latency)
+          ? latency < 1000
+            ? `${Math.round(latency)} ms`
+            : `${(latency / 1000).toFixed(1)} s`
+          : 'Fast',
+        label: 'Model Inference',
       },
       {
         icon: 'heart-handshake',

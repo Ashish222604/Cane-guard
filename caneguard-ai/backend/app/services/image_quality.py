@@ -39,7 +39,10 @@ def assess_image_quality(image_bytes: bytes) -> dict:
     green_ratio = float((green_mask > 0).mean())
 
     lighting = 45.0 <= brightness <= 235.0
-    focus = sharpness >= 45.0
+    # Laplacian variance drops sharply after downscaling to 640 px. A threshold
+    # of 20 still rejects clearly blurred uploads while accepting typical phone
+    # photos of leaf surfaces.
+    focus = sharpness >= 20.0
     leaf_detected = green_ratio >= 0.08
 
     issues = []

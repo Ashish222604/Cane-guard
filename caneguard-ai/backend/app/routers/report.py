@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from ..database import get_db
 from ..models import Scan
+from ..config import HEATMAPS_DIR, UPLOADS_DIR
 
 router = APIRouter()
 
@@ -20,16 +21,42 @@ def report(scan_id: str, db: Session = Depends(get_db)):
 
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
+    from reportlab.lib.utils import ImageReader
     from reportlab.pdfgen import canvas
 
     buffer = io.BytesIO()
     pdf = canvas.Canvas(buffer, pagesize=A4)
     width, height = A4
-    y = height - 2 * cm
+
+    def draw_thumbnail(path, x, y, box):
+        """Draw an image inside a square box, preserving aspect ratio."""
+        try:
+            if not path.exists():
+                return
+            image = ImageReader(str(path))
+            iw, ih = image.getSize()
+            scale = min(box / iw, box / ih)
+            pdf.drawImage(
+                image,
+                x + (box - iw * scale) / 2,
+                y + (box - ih * scale) / 2,
+                iw * scale,
+                ih * scale,
+                preserveAspectRatio=True,
+                mask="auto",
+            )
+        except Exception:
+            # A missing or unreadable image must never break the report.
+            return
+
     pdf.setFont("Helvetica-Bold", 18)
-    pdf.drawString(2 * cm, y, "CaneGuard AI - Diagnosis Report")
-    y -= 1 * cm
+    pdf.drawString(2 * cm, height - 2 * cm, "CaneGuard AI - Diagnosis Report")
+    draw_thumbnail(UPLOADS_DIR / f"{scan_id}.jpg", width - 5.5 * cm, height - 5.2 * cm, 3.2 * cm)
+    draw_thumbnail(HEATMAPS_DIR / f"{scan_id}.jpg", width - 5.5 * cm, height - 8.6 * cm, 3.2 * cm)
+    pdf.setFont("Helvetica", 7)
+    pdf.drawString(width - 5.5 * cm, height - 8.9 * cm, "Leaf (top) / Grad-CAM (bottom)")
     pdf.setFont("Helvetica", 10)
+    y = height - 3 * cm
     for label, value in [
         ("Scan ID", result.get("scan_id")),
         ("Date", str(result.get("created_at", ""))[:19]),

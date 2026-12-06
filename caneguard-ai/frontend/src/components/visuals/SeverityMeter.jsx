@@ -2,6 +2,8 @@ import { cn, severityMeta } from '../../utils/format';
 
 export function SeverityMeter({ severity = 'None', areaRatio, className }) {
   const meta = severityMeta(severity);
+  const showArea =
+    Number.isFinite(Number(areaRatio)) && !/none|healthy/i.test(String(severity));
   return (
     <div className={cn('flex items-center gap-gutter-md', className)}>
       <span
@@ -30,7 +32,7 @@ export function SeverityMeter({ severity = 'None', areaRatio, className }) {
       </div>
       <span className={cn('font-label text-label-md tabular-nums', meta.text)}>
         {meta.label}
-        {Number.isFinite(Number(areaRatio)) ? ` (${Number(areaRatio).toFixed(0)}% area)` : ''}
+        {showArea ? ` (${Number(areaRatio).toFixed(0)}% area)` : ''}
       </span>
     </div>
   );

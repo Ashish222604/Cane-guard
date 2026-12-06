@@ -12,5 +12,7 @@ PyJWT==2.15.1
 python-dotenv==1.2.4
 pyarrow==26.0.1
 tqdm==4.70.1
-torch==2.15.0+cpu
-torchvision==0.29.2+cpu
+# CPU wheels are installed by default from PyPI. For GPU training/runtime use
+# the CUDA index documented in README.md; +cu128 builds satisfy these pins.
+torch==2.11.0
+torchvision==0.26.0

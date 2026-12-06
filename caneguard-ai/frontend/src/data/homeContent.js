@@ -103,15 +103,8 @@ export const TESTIMONIALS = [
   },
   {
     quote:
-      '"The regional rust alerts and Hindi/Marathi language switch make field advisory effortless for our extension team."',
+      '"The regional rust alerts and Hindi language switch make field advisory effortless for our extension team."',
     author: 'Dr. S. Deshmukh',
     role: 'Senior Agronomist · VSI Pune',
   },
-];
-
-export const HOME_STATS = [
-  { icon: 'bug', value: 10, suffix: '+', label: 'Sugarcane Diseases', staticValue: '10+' },
-  { icon: 'shield-check', value: 95, suffix: '%+', label: 'Validation Accuracy' },
-  { icon: 'zap', value: null, label: 'Inference Time', staticValue: '< 3s' },
-  { icon: 'heart-handshake', value: null, label: 'Farmers & Students', staticValue: 'Free' },
 ];

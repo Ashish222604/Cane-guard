@@ -114,13 +114,7 @@ def predict_image(
     input_tensor = preprocess_image(image, runtime.image_size).to(runtime.device)
     cam_engine = GradCAM(runtime.model)
     try:
-        cam, probabilities = cam_engine(input_tensor, class_index=0)
-        # pick top class after forward pass by running softmax on returned probs
-        top_index = max(range(len(probabilities)), key=lambda i: probabilities[i])
-        # recompute cam for actual top class
-        runtime.model.zero_grad(set_to_none=True)
-        input_tensor = preprocess_image(image, runtime.image_size).to(runtime.device)
-        cam, probabilities = cam_engine(input_tensor, top_index)
+        cam, probabilities = cam_engine(input_tensor)
     finally:
         cam_engine.close()
 

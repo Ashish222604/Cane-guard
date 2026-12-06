@@ -98,7 +98,9 @@ function BatchResultRow({ result, index, onOpen }) {
         <p className="font-label text-label-lg truncate">{result.disease_name}</p>
         <p className="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">
           {formatPercent(result.confidence, 1)} confidence
-          {Number.isFinite(result.area_ratio) ? ` · ${result.area_ratio.toFixed(0)}% area` : ''}
+          {result.status === 'diseased' && Number.isFinite(result.area_ratio)
+            ? ` · ${result.area_ratio.toFixed(0)}% area`
+            : ''}
         </p>
       </div>
       <div className="flex items-center gap-2 shrink-0">
